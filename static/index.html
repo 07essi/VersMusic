@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/static/logo.png" />
+    <title>Vers — Aesthetic Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <!-- SVG Defs & Symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".38" stop-color="#d7d7dd"/>
+          <stop offset=".62" stop-color="#8a8a93"/>
+          <stop offset="1" stop-color="#ececf0"/>
+        </linearGradient>
+        <linearGradient id="splashGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset=".5" stop-color="#c9cede"/>
+          <stop offset="1" stop-color="#f2f3f7"/>
+        </linearGradient>
+      </defs>
+      <symbol id="i-loop" viewBox="0 0 120 70">
+        <path d="M60 35 C60 20 75 12 88 12 C103 12 112 22 112 35 C112 48 103 58 88 58 C75 58 60 50 60 35 C60 20 45 12 32 12 C17 12 8 22 8 35 C8 48 17 58 32 58 C45 58 60 50 60 35 Z" fill="none" stroke="url(#silverGrad)" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2 12 4l8 7.2V20a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 8.5-2.2 5.2-5.3 2.3 2.3-5.3z" fill="currentColor"/></symbol>
+      <symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 0 4 22.5Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" fill="none" stroke="currentColor" stroke-width="1.9"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7Zm6.5 0H17v14h-3.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2.2v12H6Zm3.3 6L18 18V6Z" fill="currentColor"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M15.8 6H18v12h-2.2Zm-9.8 12 8.7-6-8.7-6Z" fill="currentColor"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="i-heart-filled" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ff4458"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 4h4v4M4 20l6.5-6.5M20 4l-7.5 7.5M4 4l16 16M16 20h4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/></symbol>
+    </svg>
+
+    <!-- App Root Container -->
+    <div class="vers-shell">
+      <!-- Top Navigation Bar -->
+      <header class="vers-navbar">
+        <div class="brand" id="brandBtn">
+          <svg class="brand-loop" viewBox="0 0 120 70"><use href="#i-loop"/></svg>
+          <span class="brand-text">VERS</span>
+          <span class="brand-sub">SPOTIFY</span>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-tab active" data-tab="home">
+            <svg width="18" height="18"><use href="#i-home"/></svg><span>Home</span>
+          </button>
+          <button class="nav-tab" data-tab="explore">
+            <svg width="18" height="18"><use href="#i-compass"/></svg><span>Explore</span>
+          </button>
+          <button class="nav-tab" data-tab="library">
+            <svg width="18" height="18"><use href="#i-lib"/></svg><span>Library</span>
+          </button>
+          <button class="nav-tab" data-tab="nowplaying">
+            <svg width="18" height="18"><use href="#i-loop"/></svg><span>Now Playing</span>
+          </button>
+        </nav>
+
+        <div class="nav-right">
+          <div class="quality-badge" title="High-Fidelity 320kbps PipeWire Output">
+            <span class="dot"></span> 320 kbps
+          </div>
+          <button class="nav-sync-btn" id="btnMobileSync" title="BitChord Mobile APK & Data Sync">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Mobile APK</span>
+          </button>
+          <div class="user-badge" id="userProfileBtn">
+            <img id="userAvatar" src="/static/logo.png" alt="Profile" />
+            <span id="userName">Spotify User</span>
+            <span class="prem-pill">PREMIUM</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="vers-main">
+        <!-- 1. HOME VIEW -->
+        <section class="tab-view active" id="view-home">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <span class="hk">Spotify Hi-Fi Powered</span>
+              <h1 id="homeGreeting">Welcome to Vers</h1>
+              <p class="lede">Apple Music aesthetic with the infinite library of Spotify Premium.</p>
+              <div class="hero-buttons">
+                <button class="btn-primary" id="btnPlayFeatured">
+                  <svg width="18" height="18"><use href="#i-play"/></svg> Play Liked Songs
+                </button>
+                <button class="btn-secondary" id="btnGoExplore">
+                  <svg width="18" height="18"><use href="#i-search"/></svg> Search Tracks
+                </button>
+              </div>
+            </div>
+            <div class="hero-loop-art">
+              <svg viewBox="0 0 120 70"><use href="#i-loop"/></svg>
+            </div>
+          </div>
+
+          <!-- Quick Picks -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Quick Picks & Liked</h2>
+              <button class="see-all-btn" id="seeAllLiked">View Library</button>
+            </div>
+            <div class="track-grid" id="homeQuickPicks">
+              <div class="loading-shimmer">Loading your Spotify music...</div>
+            </div>
+          </div>
+
+          <!-- Your Playlists -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Your Playlists</h2>
+            </div>
+            <div class="cards-grid" id="homePlaylists"></div>
+          </div>
+
+          <!-- Recently Played -->
+          <div class="section-block">
+            <div class="section-head">
+              <h2>Recently Played</h2>
+            </div>
+            <div class="track-list" id="homeRecentTracks"></div>
+          </div>
+        </section>
+
+        <!-- 2. EXPLORE VIEW -->
+        <section class="tab-view" id="view-explore">
+          <div class="search-container">
+            <div class="search-input-wrap">
+              <svg width="20" height="20" class="search-icon"><use href="#i-search"/></svg>
+              <input type="search" id="exploreSearchInput" placeholder="Search 100M+ songs, artists, albums, or playlists..." autocomplete="off" />
+              <button id="searchClearBtn" class="clear-btn">&times;</button>
+            </div>
+          </div>
+
+          <div id="searchResultsSection" class="search-results-section" style="display:none;">
+            <h3>Top Songs</h3>
+            <div class="track-list" id="searchTracksList"></div>
+
+            <h3>Playlists & Albums</h3>
+            <div class="cards-grid" id="searchContextsGrid"></div>
+          </div>
+
+          <div id="exploreBrowseSection">
+            <h3>Browse Genres</h3>
+            <div class="genre-grid">
+              <div class="genre-card g1" data-query="Lo-Fi Beats"><b>Lo-fi Beats</b><span>Chill & Focus</span></div>
+              <div class="genre-card g2" data-query="Synthwave Electronic"><b>Synthwave</b><span>Night Drive</span></div>
+              <div class="genre-card g3" data-query="Indie Pop"><b>Indie Pop</b><span>Fresh Finds</span></div>
+              <div class="genre-card g4" data-query="Hip Hop Rap"><b>Hip-Hop</b><span>Trending Heat</span></div>
+              <div class="genre-card g5" data-query="Rock Classics"><b>Classic Rock</b><span>Legends</span></div>
+              <div class="genre-card g6" data-query="Acoustic Chill"><b>Acoustic</b><span>Unplugged</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. LIBRARY VIEW -->
+        <section class="tab-view" id="view-library">
+          <div class="lib-header">
+            <h2>Your Library</h2>
+          </div>
+          <div class="lib-hero-liked" id="libLikedHero">
+            <div class="liked-heart-badge">
+              <svg width="36" height="36"><use href="#i-heart-filled"/></svg>
+            </div>
+            <div class="liked-meta">
+              <h3>Liked Songs</h3>
+              <p id="libLikedCount">Loading saved tracks...</p>
+            </div>
+            <button class="btn-play-liked" id="btnPlayAllLiked">
+              <svg width="20" height="20"><use href="#i-play"/></svg>
+            </button>
+          </div>
+
+          <div class="section-block">
+            <h3>Playlists</h3>
+            <div class="cards-grid" id="libPlaylistsGrid"></div>
+          </div>
+        </section>
+
+        <!-- 4. NOW PLAYING VIEW (Full Screen Apple Music Style) -->
+        <section class="tab-view" id="view-nowplaying">
+          <div class="np-header-bar">
+            <button class="btn-icon np-collapse-btn" id="btnCollapseNp" aria-label="Minimize">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="np-header-title">
+              <span class="source-sub">SPOTIFY BACKEND</span>
+              <span class="lossless-badge">⚡ 320kbps PipeWire</span>
+            </div>
+            <div class="discord-badge-pill" id="npDiscordBadge" title="Discord Rich Presence">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+              <span id="npDiscordText">Discord RPC</span>
+            </div>
+          </div>
+          <div class="np-container">
+            <!-- Left Side: Big Artwork & Controls -->
+            <div class="np-left">
+              <div class="np-artwork-wrap">
+                <div class="np-backdrop-glow" id="npBackdropGlow"></div>
+                <img id="npLargeCover" src="/static/logo.png" alt="Album Cover" />
+                <div class="np-visualizer" id="npVisualizer">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+              <div class="np-info-row">
+                <div class="np-text">
+                  <h2 id="npTitle">No Song Playing</h2>
+                  <p id="npArtist">Select a song to start streaming</p>
+                </div>
+                <button class="btn-icon np-like-btn" id="npLikeBtn" aria-label="Like song">
+                  <svg width="22" height="22"><use href="#i-heart"/></svg>
+                </button>
+              </div>
+
+              <div class="np-timeline">
+                <div class="np-seekbar" id="npSeekbar">
+                  <div class="np-seek-fill" id="npSeekFill"></div>
+                </div>
+                <div class="np-times">
+                  <span id="npTimeCurrent">0:00</span>
+                  <span id="npTimeDuration">0:00</span>
+                </div>
+              </div>
+
+              <div class="np-controls">
+                <button class="btn-icon" id="npShuffleBtn" title="Shuffle">
+                  <svg width="20" height="20"><use href="#i-shuffle"/></svg>
+                </button>
+                <button class="btn-icon" id="npPrevBtn" title="Previous">
+                  <svg width="24" height="24"><use href="#i-prev"/></svg>
+                </button>
+                <button class="btn-play-large" id="npPlayPauseBtn" title="Play / Pause">
+                  <svg width="26" height="26" id="npPlayIcon"><use href="#i-play"/></svg>
+                </button>
+                <button class="btn-icon" id="npNextBtn" title="Next">
+                  <svg width="24" height="24"><use href="#i-next"/></svg>
+                </button>
+                <button class="btn-icon" id="npRepeatBtn" title="Repeat">
+                  <svg width="20" height="20"><use href="#i-repeat"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Side: Synced Scrolling Lyrics -->
+            <div class="np-right">
+              <div class="lyrics-header">
+                <h3>Live Lyrics</h3>
+                <span class="synced-tag" id="lyricsBadge">LRCLIB Synced</span>
+              </div>
+              <div class="lyrics-scroll-box" id="lyricsBox">
+                <p class="lyrics-placeholder">Lyrics will appear here when music plays...</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Persistent Bottom Player Bar (Mini Player) -->
+      <footer class="vers-player-bar">
+        <div class="mini-left" id="miniOpenNp">
+          <img id="miniCover" src="/static/logo.png" alt="Cover" />
+          <div class="mini-meta">
+            <span class="mini-title" id="miniTitle">Vers Music</span>
+            <span class="mini-artist" id="miniArtist">Spotify High-Fidelity</span>
+          </div>
+          <button class="btn-icon mini-like" id="miniLikeBtn">
+            <svg width="18" height="18"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+
+        <div class="mini-center">
+          <div class="mini-ctl-row">
+            <button class="btn-icon mini-ctl" id="miniShuffleBtn"><svg width="17" height="17"><use href="#i-shuffle"/></svg></button>
+            <button class="btn-icon mini-ctl" id="miniPrevBtn"><svg width="20" height="20"><use href="#i-prev"/></svg></button>
+            <button class="btn-mini-play" id="miniPlayPauseBtn"><svg width="18" height="18" id="miniPlayIcon"><use href="#i-play"/></svg></button>
+            <button class="btn-icon mini-ctl" id="miniNextBtn"><svg width="20" height="20"><use href="#i-next"/></svg></button>
+            <button class="btn-icon mini-ctl" id="miniRepeatBtn"><svg width="17" height="17"><use href="#i-repeat"/></svg></button>
+          </div>
+          <div class="mini-progress-row">
+            <span id="miniTimeCurrent">0:00</span>
+            <div class="mini-seekbar" id="miniSeekbar">
+              <div class="mini-seek-fill" id="miniSeekFill"></div>
+            </div>
+            <span id="miniTimeDuration">0:00</span>
+          </div>
+        </div>
+
+        <div class="mini-right">
+          <button class="btn-icon" id="miniLyricsToggle" title="Open Lyrics View">
+            <svg width="18" height="18"><use href="#i-lyrics"/></svg>
+          </button>
+          <div class="volume-wrap">
+            <svg width="17" height="17" style="color:var(--text-3)"><use href="#i-volume"/></svg>
+            <input type="range" id="volumeSlider" min="0" max="100" value="70" />
+          </div>
+        </div>
+      </footer>
+
+      <!-- BitChord Mobile Bottom Navigation Dock -->
+      <nav class="bitchord-dock" id="mobileDock">
+        <button class="dock-tab active" data-tab="home" title="Home">
+          <svg width="22" height="22"><use href="#i-home"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="dock-tab" data-tab="explore" title="Search">
+          <svg width="22" height="22"><use href="#i-search"/></svg>
+          <span>Search</span>
+        </button>
+        <button class="dock-tab" data-tab="library" title="Library">
+          <svg width="22" height="22"><use href="#i-lib"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="dock-tab" data-tab="nowplaying" title="Player">
+          <svg width="22" height="22"><use href="#i-loop"/></svg>
+          <span>Player</span>
+        </button>
+      </nav>
+      <audio id="webAudioPlayer" preload="none"></audio>
+    </div>
+
+    <!-- Mobile APK & Sync Modal -->
+    <div class="modal-overlay" id="mobileModal" style="display:none;">
+      <div class="modal-card" style="max-width:560px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="margin:0; display:flex; align-items:center; gap:8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            BitChord Mobile App &amp; Data Sync
+          </h2>
+          <button id="closeMobileBtn" class="clear-btn">&times;</button>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-2); margin-bottom:16px; line-height:1.5;">
+          Carry your entire Spotify Premium library, high-fidelity lossless streaming, and Apple Music aesthetics to your Android phone.
+        </p>
+
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+          <div style="background:var(--surface-2); border:1px solid var(--line-strong); border-radius:12px; padding:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; color:#fff; font-size:14px;">1. Download BitChord APK</div>
+              <div style="font-size:12px; color:var(--text-3); margin-top:2px;">v1.10 Release (ARM64 &amp; Universal) • Hi-Res Lossless Audio</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="/api/download/apk-arm64" class="btn-primary" style="padding:8px 14px; font-size:12px; text-decoration:none;">ARM64 (Fast)</a>
+              <a href="/api/download/apk" class="btn-secondary" style="padding:8px 14px; font-size:12px; text-decoration:none;">Universal</a>
+            </div>
+          </div>
+
+          <div style="background:var(--surface-2); border:1px solid var(--line-strong); border-radius:12px; padding:14px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-weight:700; color:#fff; font-size:14px;">2. Your Desktop Library Backup</div>
+              <div style="font-size:12px; color:var(--text-3); margin-top:2px;">27 Spotify Playlists, Liked Songs &amp; Hi-Fi Lossless Settings</div>
+            </div>
+            <a href="/api/download/backup" class="btn-primary" style="padding:8px 16px; font-size:12px; text-decoration:none; background:#1db954;">Download .json</a>
+          </div>
+
+          <div style="background:rgba(29,185,84,0.1); border:1px solid rgba(29,185,84,0.3); border-radius:12px; padding:14px;">
+            <div style="font-weight:700; color:#1db954; font-size:13px; margin-bottom:4px;">✨ Discord Spotify Rich Presence: ACTIVE</div>
+            <div style="font-size:12px; color:var(--text-2); line-height:1.5;">
+              Playing songs in Vers automatically broadcasts live to your Discord status with Album Artwork, Artist, Track Duration &amp; Spotify Link!
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:12px; color:var(--text-3); line-height:1.6; border-top:1px solid var(--line); padding-top:12px;">
+          <b>How to import on phone:</b> Open BitChord on Android &rarr; <i>Settings &rarr; Backup and Restore &rarr; Import Data</i> &rarr; select the downloaded backup file.
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal" style="display:none;">
+      <div class="modal-card" style="max-width:520px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <h2 style="margin:0;">Spotify Settings</h2>
+          <button id="closeSettingsBtn" class="clear-btn">&times;</button>
+        </div>
+        <p style="font-size:13.5px; color:var(--text-2); margin-bottom:16px; line-height:1.5;">
+          For instant, rate-limit-free access to your Liked Songs and Playlists, connect your free Spotify Developer App:
+        </p>
+        <ol style="font-size:12.5px; color:var(--text-3); margin-bottom:18px; padding-left:18px; line-height:1.6;">
+          <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" style="color:var(--spotify); text-decoration:underline;">developer.spotify.com/dashboard</a> and click <b>Create app</b></li>
+          <li>Redirect URI set to: <code style="color:#fff; background:rgba(255,255,255,.1); padding:2px 6px; border-radius:4px;">http://127.0.0.1:5588/login</code></li>
+          <li>Copy your <b>Client ID</b> and <b>Client Secret</b> below:</li>
+        </ol>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
+          <div>
+            <label style="font-size:12px; font-weight:700; color:var(--text-2); display:block; margin-bottom:4px;">Spotify Client ID</label>
+            <input type="text" id="cfgClientId" placeholder="Paste your Client ID" style="width:100%; height:40px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface-2); color:#fff; padding:0 12px; font-family:inherit;" />
+          </div>
+          <div>
+            <label style="font-size:12px; font-weight:700; color:var(--text-2); display:block; margin-bottom:4px;">Spotify Client Secret</label>
+            <input type="password" id="cfgClientSecret" placeholder="Paste your Client Secret" style="width:100%; height:40px; border-radius:10px; border:1px solid var(--line-strong); background:var(--surface-2); color:#fff; padding:0 12px; font-family:inherit;" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button id="btnCancelConfig" class="btn-secondary" style="padding:10px 18px;">Cancel</button>
+          <button id="btnSaveConfig" class="btn-primary" style="padding:10px 22px;">Save &amp; Connect</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Modal (shown when not authenticated) -->
+    <div class="modal-overlay" id="authModal" style="display:none;">
+      <div class="modal-card">
+        <svg class="modal-loop" viewBox="0 0 120 70"><use href="#i-loop"/></svg>
+        <h2>Connect Spotify Premium</h2>
+        <p>Log in with your Spotify account to enjoy high-fidelity 320 kbps streaming, real-time synced lyrics, and full library access.</p>
+        <button class="btn-spotify-login" id="btnStartLogin">
+          <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.477 2 12c0 5.524 4.477 10 10 10s10-4.476 10-10c0-5.523-4.477-10-10-10zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.308-1.758-8.793-.963-.335.077-.67-.133-.746-.469-.077-.334.132-.67.467-.746 3.808-.87 7.076-.51 9.721 1.114.294.18.388.563.208.857zm1.226-2.723c-.226.367-.707.483-1.074.257-2.69-1.653-6.79-2.133-9.97-1.168-.413.125-.85-.11-1.01-.523-.125-.413.11-.85.523-1.01 3.633-1.103 8.147-.568 11.233 1.37.368.226.484.707.258 1.074zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.494.15-1.018-.13-1.168-.624-.15-.494.13-1.018.624-1.168 3.532-1.072 9.404-.866 13.115 1.338.445.264.59.838.327 1.282-.264.444-.838.59-1.282.327z"/></svg>
+          Connect with Spotify
+        </button>
+        <div class="modal-status" id="authStatusText"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
